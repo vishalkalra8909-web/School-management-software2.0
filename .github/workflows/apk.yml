@@ -35,6 +35,8 @@ jobs:
 
       - name: Make icon and splash
         run: |
+          sudo apt-get update
+          sudo apt-get install -y imagemagick
           if [ ! -f logo.png ]; then
             grep -o 'data:image/png;base64,[^"]*' index.html | head -n1 | cut -d, -f2 | base64 -d > logo.png
           fi
