@@ -19,6 +19,19 @@ jobs:
           distribution: temurin
           java-version: 17
 
+      - name: Join parts
+        run: |
+          bad=0
+          check() {
+            if [ "$(tr -d '\r\n' < "$1" | md5sum | cut -d' ' -f1)" = "$2" ]; then echo "OK $1"; else echo "WRONG OR MISSING: $1"; bad=1; fi
+          }
+          check part1.txt 16d60bc831b51e9085f2d4653813f0ec
+          check part2.txt 471b000aa76ee076ba863f914ffd189f
+          check part3.txt aec1a6b6886e2070f970424241fd76c6
+          check part4.txt 89f4e2097bbdf39b58ad8f02ee85989c
+          [ $bad = 0 ] || exit 1
+          awk 1 part1.txt part2.txt part3.txt part4.txt | tr -d '\r' > index.html
+
       - name: Prepare web files
         run: |
           mkdir -p www
