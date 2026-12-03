@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<!--
+=====================================================================
+VJ SCHOOL MANAGEMENT  |  COMPLETE PROJECT FILE  |  READ THIS FIRST
+=====================================================================
+This ONE file is the whole project: the working app (HTML, CSS, JavaScript,
+logo included) plus this handoff note. Open it in a browser to run the app.
+To continue building in another Claude account: upload this file and say
+"Continue this project. Read the handoff note at the top of the file."
+
+1. WHAT IT IS
+Single-file school management web app named "Vj" (brand: Vj Developers).
+No framework. State is kept in localStorage (key sh-v4), so every device has
+its own data. Packaged as an Android APK with Capacitor + GitHub Actions.
+Owner writes Hindi, Urdu, Roman Urdu and English, and works from a phone.
+
+2. LOOK
+App: sky blue, white, silver. Login page: deep navy background with a faint
+grid texture, white card, logo on top (embedded as base64), role tabs,
+password box, EN | Urdu switch. Mobile first, dark mode follows the device.
+
+3. LOGIN (pick a role tab, then type the password)
+Developer 4112010 | Admin 6767 | Teacher Vjteach | Parent portal Parentcare
+Passwords sit in the source code (USERS constant), so this is a demo only.
+
+4. FEATURES BY ROLE
+ADMIN menu: Dashboard, Students, Attendance & scan, Fees, Exams,
+  Report cards, Staff & salary, ID cards.
+  - Dashboard: 4 gradient stat cards (students, present today, attendance
+    pending, fees pending), attendance donut, per-class dot map, 6-month fee
+    bar chart, needs-attention alerts, quick actions.
+  - Students: add a student (name, grade), list with scan code SH-0001 style.
+  - Attendance & scan: choose grade, mark Present or Absent, Mark all present,
+    USB barcode scanner or typed code (Enter), camera QR scan (BarcodeDetector
+    with jsQR fallback, checks about every 120 ms), Simulate a scan button.
+  - Fees: list of dues, Collect creates a numbered receipt, receipts table
+    with Download, button "Send fee reminders to parents".
+  - Exams: create exam with dates, date sheet, status Upcoming, Ongoing or
+    Completed, marks-entered progress, Publish or Unpublish to parents.
+  - Report cards: per student and exam, grade, percentage, class position,
+    remarks, pass or fail, Download report card.
+  - Staff & salary: staff list, pay one or Pay all for this month.
+  - ID cards: card per student with a REAL QR code (qrcodejs), Download all.
+TEACHER menu: Attendance & scan (Grade 3 only), Results entry (marks for
+  4 subjects: Math, English, Science, Urdu), Report cards.
+PARENT menu: My children (two linked children, ids 1 and 6). Fee notifications
+  box with current month (red reminder with amount if due, green message with
+  Download receipt if paid), attendance donut and history dots, receipts list,
+  published results with subject bars and Download report card.
+DEVELOPER menu: Developer console only: school count, status card, one
+  Start or Stop software button (manual). When stopped, admin, teacher and
+  parent see a lock screen "Software is stopped. Please contact the developer".
+LANGUAGE: EN | Urdu switch for admin, teacher, parent (NOT developer). Urdu
+  uses the UR dictionary plus tr(), which swaps exact text labels and sets
+  right-to-left. Sentences with numbers and downloaded files stay English.
+DOWNLOADS: receipts, report cards and ID cards are standalone HTML files
+  (open and print to PDF). On the published page they use the platform
+  downloads capability; elsewhere a blob link fallback is used.
+
+5. REMOVED ON THE OWNER'S REQUEST (do not bring back unless asked)
+Admin Subscription page, software-fee reminder banner and messages, I-have-
+paid notify button, developer Mark month paid, fee amount box, revenue card,
+payment log, billing date tester, automatic month-end lock. All real teacher
+and student names (now Student 01 to 12, Teacher 1 to 3, Staff 4 and 5).
+
+6. DATA MODEL (object ST)
+stu[{id,name,grade,due,att,hist,marks,em}], staff[{n,r,sal,paid}], col[6
+monthly totals], sub{lock}, sim, lang en or ur, exams[], rcp[{no,sid,name,
+grade,amt,date}], remAt. Teacher grade is TG=3. Parent children are KIDS=[1,6].
+Main views live in object V (dash, stu, att, fee, staff, exam, rc, res, ids,
+par, dev). Later code overrides some V entries (V.fee, V.par, V.dev, cam, dl).
+
+7. TECH NOTES AND LESSONS
+- External scripts: qrcodejs 1.0.0 and jsQR 1.4.0 from cdnjs, Plus Jakarta
+  Sans and Noto Naskh Arabic from Google Fonts. APK needs internet for them.
+- A CSS rule once hid the logo on phones because it matched the brand span.
+- The downloads capability rejects .yml files, so give YAML as copy text.
+- Claude artifact hosting allows scripts only from a short list of hosts.
+
+8. APK BUILD (GitHub repo School-management-software-, public)
+Repo root files: index.html (this app), package.json (Capacitor 6),
+capacitor.config.json (appId com.vj.school, appName Vj School, webDir www),
+logo.png (1024 px, becomes app icon and splash), and the workflow at
+.github/workflows/apk.yml (it MUST be in that folder). Workflow: Node 20,
+Java 17, copy index.html to www, npm install, cap add android, add CAMERA
+permission with sed, make icon and splash with ImageMagick plus
+@capacitor/assets (only if logo.png exists), cap sync, gradlew assembleDebug,
+upload artifact vj-apk. Download app-debug.apk from the Actions run, uninstall
+any old version, then install. This is a debug APK, not for Play Store.
+
+9. KNOWN LIMITS AND NEXT STEPS
+Demo only: passwords visible in code, no real security, data not shared
+between phones, no real push, SMS or WhatsApp. Recommended next: backend with
+database and server login (for example Supabase or Firebase), monthly fee
+auto-generation on the 1st, parent push notifications, absent alerts,
+timetable, accounting, translate number sentences to Urdu, signed release APK.
+Make the GitHub repository private because the passwords are in index.html.
+=====================================================================
+-->
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vj – School Management</title><meta name="theme-color" content="#0b3a78"><link rel="icon" type="image/png" href="data:image/png;base64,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
